@@ -1,0 +1,7 @@
+# No secrets in this repo. The TensorPass site key is public by design;
+# private API keys, .env files and real client data must never be committed.
+.env
+.env.*
+!.env.example
+*.key
+.DS_Store
