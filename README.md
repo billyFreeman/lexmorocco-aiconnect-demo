@@ -87,8 +87,9 @@ dependencies) normalized behind one event stream, a provider-agnostic
 tool loop over the LexMorocco tools, and a 36-case eval set
 (Arabic/Darija, French, English) with deterministic graders for tool
 selection, groundedness, legal-advice refusal, prompt injection and
-language match. 21 offline tests cover SSE parsing, tool-argument
-fragment accumulation, the agent loop and the graders:
+language match. 35 offline tests cover SSE parsing, tool-argument
+fragment accumulation, the agent loop, the per-turn language rule and the
+graders:
 
 ```bash
 cd proof && npm test

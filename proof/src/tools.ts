@@ -21,7 +21,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     name: 'get_case_status',
     description:
-      'Get the current status of the client case: type, court, stage and last update. Use for any question about where the case stands.',
+      'Get the current status of the client case: type, court, stage and last update. Use for any question about where the case stands, including a short follow-up such as "what is the status now?".',
     inputSchema: {
       type: 'object',
       properties: { case_id: caseIdProperty }
@@ -57,7 +57,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     name: 'get_consultation_info',
     description:
-      'Get first-consultation information for a prospective client of Cabinet Atlas: price, duration, how to book, opening hours and documents to bring. Use for visitor questions, not for the existing case.',
+      'Get first-consultation information for a prospective client of Cabinet Atlas: price, duration, how to book, opening hours and documents to bring. Use for any question about contacting the firm, booking an appointment, the consultation price, opening hours or what to bring, including a question that opens with a greeting. Not for the existing case.',
     inputSchema: { type: 'object', properties: {} }
   }
 ];

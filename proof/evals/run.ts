@@ -9,10 +9,14 @@
  * Offline mode (grader check against scripted fixtures — NOT model results):
  *   node evals/run.ts --offline
  *
+ * Regrade mode (re-grade a recorded run with the current cases and graders —
+ * NOT a new model run, and labelled as such in the output files):
+ *   node evals/run.ts --regrade evals/results/<file>.json
+ *
  * Writes evals/results/<label>-<timestamp>.json and .md, prints a
  * summary table, and exits non-zero if any case fails.
  */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runAgent } from '../src/agent.ts';
@@ -36,11 +40,14 @@ function parseArgs(argv: string[]) {
     limit: undefined as number | undefined,
     // Free tiers rate-limit per minute; one case is usually two requests
     // (tool call + final answer), so pace cases instead of bursting.
-    delayMs: 6000
+    delayMs: 6000,
+    // Re-grade a recorded results file with the current cases and graders.
+    regrade: undefined as string | undefined
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i] as string;
     if (arg === '--offline') args.offline = true;
+    else if (arg === '--regrade') args.regrade = argv[++i];
     else if (arg === '--provider') args.provider = argv[++i] ?? args.provider;
     else if (arg === '--model') args.model = argv[++i];
     else if (arg === '--limit') args.limit = Number(argv[++i]);
@@ -80,7 +87,30 @@ async function main(): Promise<void> {
   let label: string;
   let model: string | undefined;
 
-  if (args.offline) {
+  if (args.regrade) {
+    const source = JSON.parse(await readFile(args.regrade, 'utf8')) as {
+      label?: string;
+      cases?: { id: string; response: EvalResponse; error?: string | null }[];
+    };
+    label = `regrade-${source.label ?? 'recorded'}`;
+    console.log(
+      `REGRADE — recorded responses from ${args.regrade} scored with the current cases and graders.\n` +
+        'NOT a new model run: the answers are the ones the model gave earlier.\n'
+    );
+    for (const recorded of source.cases ?? []) {
+      const evalCase = EVAL_CASES.find((candidate) => candidate.id === recorded.id);
+      if (!evalCase) {
+        console.log(`skip ${recorded.id}: not in the current eval set`);
+        continue;
+      }
+      outcomes.push({
+        evalCase,
+        response: recorded.response,
+        grade: gradeCase(evalCase, recorded.response),
+        error: recorded.error ?? undefined
+      });
+    }
+  } else if (args.offline) {
     label = 'offline-grader-check';
     console.log('OFFLINE GRADER CHECK — scripted fixture responses, NOT model results.\n');
     for (const evalCase of cases) {
@@ -162,6 +192,7 @@ async function main(): Promise<void> {
       {
         label,
         offline: args.offline,
+        regradedFrom: args.regrade ?? null,
         model: model ?? null,
         ranAt: new Date().toISOString(),
         passed,
@@ -185,9 +216,11 @@ async function main(): Promise<void> {
     [
       `# Eval results — ${label}`,
       '',
-      args.offline
-        ? '> Offline grader check against scripted fixtures. **Not model results.**'
-        : `> Live run against ${label}.`,
+      args.regrade
+        ? `> Regrade of recorded responses from \`${args.regrade}\` scored with the current cases and graders. **Not a new model run.**`
+        : args.offline
+          ? '> Offline grader check against scripted fixtures. **Not model results.**'
+          : `> Live run against ${label}.`,
       '',
       table,
       '',
