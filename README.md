@@ -3,7 +3,7 @@
 A trilingual **English/Arabic/French AI client assistant** prototype for Moroccan law firms,
 built with [TensorPass AI Connect](https://github.com/tensorpass/aiconnect).
 
-**Live demo:** _add your deployed URL here_
+**Live demo:** https://billyfreeman.github.io/lexmorocco-aiconnect-demo/
 **Built by:** Bilal — [@billyFreeman](https://github.com/billyFreeman)
 
 > ⚠️ **Demo with fictional data.** Cabinet Atlas, Sara Bennani and case

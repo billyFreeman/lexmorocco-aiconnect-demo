@@ -136,6 +136,9 @@
   }
   .tabs button:focus-visible{outline:3px solid rgba(0,150,136,.45); outline-offset:2px}
 
+  .free-note{margin:14px 2px 0; font-size:.88rem; color:var(--muted)}
+  .free-note strong{color:var(--navy)}
+
   /* ---------- Panels ---------- */
   .panel{display:none; padding:24px 0 6px}
   .panel.active{display:grid; grid-template-columns:minmax(300px,5fr) 7fr; gap:22px; align-items:start}
@@ -275,6 +278,7 @@
       <span data-i18n="tabClient">Client mode</span>
     </button>
   </div>
+  <p class="free-note" data-i18n="freeNote"><strong>3 free answers included.</strong> After that, sign in with TensorPass or connect your own AI account through AI Wallet to keep chatting.</p>
 
   <!-- ================= Visitor mode ================= -->
   <section class="panel active" id="panel-visitor" role="tabpanel" aria-labelledby="tab-visitor">
@@ -436,7 +440,7 @@ Rules:
      https://plan.tensorpass.app/sites
      It turns on free answers and "Sign in with TensorPass".
      ============================================================ */
-  const TENSORPASS_SITE_KEY = "tpk_2V7J4ZG12qjy3B-tkejswET_"; // public site key — replace with your own from https://plan.tensorpass.app/sites
+  const TENSORPASS_SITE_KEY = "TENSORPASS_SITE_KEY = tpk_2V7J4ZG12qjy3B-tkejswET_""; // public site key — replace with your own from https://plan.tensorpass.app/sites
 
   /* ---------------- Fictional demo data (tools) ----------------
      Everything below is invented for this demo. It is NOT connected
@@ -630,6 +634,7 @@ Rules:
       chip1: "Tool-grounded answers",
       chip2: "No backend, no provider key",
       chip3: "Fictional data only",
+      freeNote: "<strong>3 free answers included.</strong> After that, sign in with TensorPass or connect your own AI account through AI Wallet to keep chatting.",
       heroTitle: 'A client assistant that answers <span class="accent">in English, Arabic and French</span> — without inventing facts',
       heroBody: "An independent prototype inspired by <strong>LexMorocco</strong>, practice management for Moroccan law firms. The chat runs on the visitor's own AI account via TensorPass AI Connect, and reads fictional firm and case data through tools instead of inventing answers.",
       keyWarning: '<strong>Site key not configured yet.</strong> The chat can run on the visitor\'s own AI account (AI Wallet), but free answers and Sign in with TensorPass need a real site key: replace <code>TENSORPASS_SITE_KEY</code> at the top of this page\'s script with your key from <a href="https://plan.tensorpass.app/sites" target="_blank" rel="noopener">plan.tensorpass.app/sites</a> (see the README).',
@@ -685,6 +690,7 @@ Rules:
       chip1: "إجابات مبنية على أدوات البيانات",
       chip2: "بلا خادم، بلا مفتاح مزوّد",
       chip3: "بيانات تجريبية فقط",
+      freeNote: "<strong>3 إجابات مجانية.</strong> من بعد، سجّل الدخول بـ TensorPass ولا وصّل حساب الذكاء الاصطناعي ديالك بـ AI Wallet باش تكمل المحادثة.",
       heroTitle: 'مساعد يجاوب الزبناء <span class="accent">بالإنجليزية والعربية والفرنسية</span>، بلا ما يخترع المعلومات',
       heroBody: "هذا نموذج تجريبي مستقل مستوحى من <strong>LexMorocco</strong>، نظام تدبير مكاتب المحاماة في المغرب. المحادثة كتخدم بـ TensorPass AI Connect على حساب الذكاء الاصطناعي ديال الزائر نفسه، وكتستعمل أدوات بيانات باش تجاوب على الخدمات، المواعيد، والملفات — بمعلومات تجريبية فقط.",
       keyWarning: '<strong>مفتاح الموقع ما زال ما تفعّلش.</strong> المحادثة تقدر تخدم بحساب الذكاء الاصطناعي ديال الزائر (AI Wallet)، ولكن الإجابات المجانية وتسجيل الدخول بـ TensorPass كيحتاجو مفتاح موقع حقيقي: بدّل <code>TENSORPASS_SITE_KEY</code> في أعلى سكريبت الصفحة بمفتاحك من <a href="https://plan.tensorpass.app/sites" target="_blank" rel="noopener">plan.tensorpass.app/sites</a> (شوف README).',
@@ -740,6 +746,7 @@ Rules:
       chip1: "Réponses fondées sur des outils",
       chip2: "Aucun serveur, aucune clé fournisseur",
       chip3: "Données fictives uniquement",
+      freeNote: "<strong>3 réponses gratuites incluses.</strong> Ensuite, connectez-vous avec TensorPass ou reliez votre propre compte IA via AI Wallet pour continuer.",
       heroTitle: 'Un assistant client qui répond <span class="accent">en anglais, arabe et français</span> — sans inventer les faits',
       heroBody: "Un prototype indépendant inspiré de <strong>LexMorocco</strong>, la gestion de cabinet pour les avocats au Maroc. Le chat fonctionne sur le compte IA du visiteur via TensorPass AI Connect, et lit les données fictives du cabinet et du dossier à travers des outils au lieu d'inventer des réponses.",
       keyWarning: '<strong>Clé de site non configurée.</strong> Le chat peut fonctionner sur le compte IA du visiteur (AI Wallet), mais les réponses gratuites et la connexion TensorPass exigent une vraie clé de site : remplacez <code>TENSORPASS_SITE_KEY</code> en haut du script de cette page par votre clé de <a href="https://plan.tensorpass.app/sites" target="_blank" rel="noopener">plan.tensorpass.app/sites</a> (voir le README).',
@@ -929,7 +936,7 @@ Rules:
   });
 
   /* ---------------- Load AI Connect elements ---------------- */
-  const hasRealKey = TENSORPASS_SITE_KEY && TENSORPASS_SITE_KEY !== "tpk_REPLACE_ME";
+  const hasRealKey = TENSORPASS_SITE_KEY && TENSORPASS_SITE_KEY !== "TENSORPASS_SITE_KEY = tpk_2V7J4ZG12qjy3B-tkejswET_"";
   if (!hasRealKey) {
     document.getElementById("keyWarning").classList.add("show");
   }
